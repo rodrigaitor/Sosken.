@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html class="dark" lang="es" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SOSKEN | Luxury Wedding Cinema</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .gold-glow:hover {
+            box-shadow: 0px 0px 30px rgba(212, 175, 55, 0.15);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Estilo para ocultar slides de testimonios */
+        .testimonial-slide {
+            display: none;
+        }
+        .testimonial-slide.active {
+            display: block;
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#362f25",
+                      "tertiary-container": "#97b0ff",
+                      "surface-variant": "#353534",
+                      "on-secondary-fixed-variant": "#4d463a",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-container": "#254188",
+                      "surface-container-lowest": "#0e0e0e",
+                      "outline-variant": "#4d4635",
+                      "surface": "#131313",
+                      "primary-fixed": "#ffe088",
+                      "secondary-fixed-dim": "#d0c5b5",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#00174b",
+                      "error": "#ffb4ab",
+                      "on-secondary-fixed": "#201b11",
+                      "inverse-primary": "#735c00",
+                      "on-primary-fixed": "#241a00",
+                      "on-error": "#690005",
+                      "on-background": "#e5e2e1",
+                      "secondary-fixed": "#ede1d0",
+                      "primary-container": "#d4af37",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-dim": "#131313",
+                      "surface-tint": "#e9c349",
+                      "surface-container-highest": "#353534",
+                      "surface-container": "#201f1f",
+                      "inverse-surface": "#e5e2e1",
+                      "background": "#131313",
+                      "outline": "#99907c",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#b4c5ff",
+                      "on-primary-container": "#554300",
+                      "secondary": "#d0c5b5",
+                      "on-tertiary-fixed-variant": "#27438a",
+                      "surface-bright": "#3a3939",
+                      "tertiary-fixed": "#dbe1ff",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-container": "#c2b7a7",
+                      "on-surface-variant": "#d0c5af",
+                      "secondary-container": "#50483c",
+                      "tertiary": "#bfcdff",
+                      "primary-fixed-dim": "#e9c349",
+                      "surface-container-low": "#1c1b1b",
+                      "on-primary": "#3c2f00",
+                      "on-tertiary": "#082b72",
+                      "primary": "#f2ca50",
+                      "on-primary-fixed-variant": "#574500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter-desktop": "32px",
+                      "section-gap-mobile": "80px",
+                      "gutter-mobile": "16px",
+                      "section-gap-desktop": "160px",
+                      "margin-edge": "24px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Playfair Display"],
+                      "body-md": ["Montserrat"],
+                      "headline-md": ["Playfair Display"],
+                      "display-lg": ["Playfair Display"],
+                      "headline-sm": ["Playfair Display"],
+                      "body-lg": ["Montserrat"],
+                      "label-caps": ["Montserrat"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden selection:bg-primary selection:text-on-primary">
+
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl transition-all duration-500" id="top-nav">
+    <nav class="flex justify-between items-center px-gutter-mobile md:px-gutter-desktop h-20 w-full">
+        <a href="#" class="font-display-lg text-headline-sm tracking-[0.3em] text-primary font-bold">SOSKEN</a>
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center space-x-12">
+            <a class="font-label-caps text-primary border-b border-primary pb-1" href="#home">CINEMA</a>
+            <a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors duration-500" href="#portfolio">PORTFOLIO</a>
+            <a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors duration-500" href="#experience">EXPERIENCE</a>
+            <a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors duration-500" href="#reviews">REVIEWS</a>
+            <a class="font-label-caps bg-primary-container text-on-primary-container px-6 py-2.5 hover:scale-105 transition-transform duration-300" href="#contact">ENQUIRE</a>
+        </div>
+        <!-- Mobile Toggle -->
+        <button class="md:hidden text-primary" id="menu-toggle">
+            <span class="material-symbols-outlined text-4xl">menu</span>
+        </button>
+    </nav>
+</header>
+
+<!-- Side/Mobile Navigation (Curtain Overlay) -->
+<div class="fixed inset-0 z-[60] bg-surface/95 dark:bg-surface/95 backdrop-blur-2xl translate-x-full transition-transform duration-700 pointer-events-none" id="side-nav">
+    <div class="flex flex-col items-center justify-center space-y-unit w-full h-full p-gutter-mobile">
+        <button class="absolute top-8 right-gutter-mobile text-primary" id="menu-close">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <div class="text-center mb-16">
+            <h2 class="font-display-lg text-primary text-headline-md tracking-[0.2em]">SOSKEN</h2>
+            <p class="font-label-caps text-secondary-fixed-dim text-xs tracking-[0.3em]">LUXURY WEDDING CINEMA</p>
+        </div>
+        <nav class="flex flex-col items-center space-y-8 mb-16 nav-links-mobile">
+            <a class="text-primary font-display-lg text-display-lg-mobile hover:tracking-widest transition-all duration-700" href="#home">HOME</a>
+            <a class="text-on-surface-variant font-display-lg text-headline-md hover:text-primary hover:tracking-widest transition-all duration-700" href="#portfolio">PORTFOLIO</a>
+            <a class="text-on-surface-variant font-display-lg text-headline-md hover:text-primary hover:tracking-widest transition-all duration-700" href="#experience">EXPERIENCE</a>
+            <a class="text-on-surface-variant font-display-lg text-headline-md hover:text-primary hover:tracking-widest transition-all duration-700" href="#reviews">KIND WORDS</a>
+            <a class="text-on-surface-variant font-display-lg text-headline-md hover:text-primary hover:tracking-widest transition-all duration-700" href="#contact">CONTACT</a>
+        </nav>
+        <a href="#contact" class="nav-close-btn font-label-caps border border-primary text-primary px-10 py-4 hover:bg-primary hover:text-on-primary transition-colors duration-300">BOOK A CONSULTATION</a>
+    </div>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <!-- VIDEO DE YOUTUBE EN BUCLE (MUESTRA PROVISIONAL) -->
+            <iframe class="w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 brightness-[0.35]" 
+                    src="https://www.youtube.com/shorts/mECqoCcI5I0" 
+                    frameborder="0" allow="autoplay; encrypted-media"></iframe>
+
+            <!-- CUANDO TENGAS EL VIDEO LOCAL .MP4, BORRA LO DE ARRIBA Y DESCOMENTA ESTO:
+            <video autoplay loop muted playsinline class="w-full h-full object-cover brightness-[0.35]">
+                <source src="videos/tu-video-bucle.mp4" type="video/mp4">
+            </video> 
+            -->
+            
+            <div class="absolute inset-0 bg-gradient-to-b from-surface/40 via-transparent to-surface"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-gutter-mobile">
+            <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-8 tracking-tight max-w-4xl mx-auto italic">
+                El Arte de Narrar Vuestro Amor
+            </h1>
+            <a href="#portfolio" class="group relative inline-flex items-center gap-4 bg-primary-container text-on-primary-container px-12 py-5 font-label-caps overflow-hidden transition-all duration-500 gold-glow">
+                <span class="relative z-10 text-xs tracking-widest font-bold">VER FILMS</span>
+                <span class="material-symbols-outlined relative z-10 group-hover:translate-x-2 transition-transform duration-300">play_arrow</span>
+            </a>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-60">
+            <span class="font-label-caps text-[10px] tracking-widest uppercase">Explore the story</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Portfolio (Cine Grid) -->
+    <section id="portfolio" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface px-gutter-mobile md:px-gutter-desktop">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 text-center md:text-left fade-in">
+                <p class="font-label-caps text-primary tracking-[0.2em] mb-4">THE COLLECTION</p>
+                <h2 class="font-display-lg text-headline-md md:text-display-lg">Portfolio Selección</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 lg:gap-8">
+
+
+                <!-- TOMIOKA -->
+<div 
+  class="group relative aspect-[1.5] overflow-hidden cursor-pointer fade-in"
+  onclick="openVideoModal('Tomioka.mp4')"> <img alt="Portfolio Case 1" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" src="wallpaperswide.com-tanjiro-kamado-demon-slayer-manga-action-fantasy-wallpaper-3440x1440.jpg"/>
+    
+    <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center p-8 text-center">
+        <span class="material-symbols-outlined text-primary text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+        <h3 class="font-display-lg text-headline-sm text-on-surface tracking-wider">ALICANTE ELEGANCE</h3>
+        <p class="font-label-caps text-xs text-secondary-fixed mt-2">JULIA & MARCO</p>
+    </div>
+</div>
+
+<div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4 backdrop-blur-sm">
+    <button onclick="closeVideoModal()" class="absolute top-6 right-6 text-white hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+    
+    <div class="w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
+        <video id="modalVideo" controls class="w-full h-full" preload="auto">
+            <source src="Tomioka.mp4" type="video/mp4">
+            Tu navegador no soporta este video.
+        </video>
+    </div>
+</div>
+
+<script>
+function openVideoModal(videoSrc) {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    
+    // Asignamos el video y lo mostramos
+    video.src = videoSrc;
+    modal.classList.remove('hidden');
+    
+    // Reproduce automáticamente al abrir
+    video.muted = false; 
+    video.play(); 
+}
+
+function closeVideoModal() {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    
+    // Ocultamos el modal y pausamos el video por completo
+    modal.classList.add('hidden');
+    video.pause();
+    video.src = ""; // Limpia el recurso para ahorrar memoria
+}
+
+// Cerrar también si el usuario hace clic fuera del video (en el fondo negro)
+document.getElementById('videoModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeVideoModal();
+    }
+});
+</script>
+
+<!-- TOMIOKA 2 -->
+
+<!-- 1. LA TARJETA DEL PORTAFOLIO -->
+<!-- Corregido: Ahora pasa el archivo real 'Tomioka.mp4' al hacer clic -->
+<div 
+  class="group relative aspect-[1.5] overflow-hidden cursor-pointer fade-in"
+  onclick="openVideoModal('leayunamusic.mp4')"> 
+    
+    <img alt="Portfolio Case 1" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" src="descargar (1).jpeg"/>
+    
+    <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center p-8 text-center">
+        <span class="material-symbols-outlined text-primary text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+        <h3 class="font-display-lg text-headline-sm text-on-surface tracking-wider">DEMON SLAYER</h3>
+        <p class="font-label-caps text-xs text-secondary-fixed mt-2">JULIA & MARCO</p>
+    </div>
+</div>
+
+<!-- 2. EL REPRODUCTOR FLOTANTE (MODAL) -->
+<div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4 backdrop-blur-sm">
+    <button onclick="closeVideoModal()" class="absolute top-6 right-6 text-white hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+    
+    <div class="w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
+        <!-- Dejamos el src inicial vacío ya que JavaScript se encargará de inyectarlo -->
+        <video id="modalVideo" controls class="w-full h-full" preload="auto">
+            <source src="" type="video/mp4">
+            Tu navegador no soporta este video.
+        </video>
+    </div>
+</div>
+
+<!-- 3. SCRIPT CON LOGICA CORREGIDA -->
+<script>
+function openVideoModal(videoSrc) {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    
+    // 1. Asignamos la ruta correcta que viene desde la tarjeta
+    video.src = videoSrc;
+    
+    // 2. Quitamos el 'hidden' para que sea visible el modal
+    modal.classList.remove('hidden');
+    
+    // 3. Forzamos el muteo temporal para saltar el bloqueo de autoplay de Chrome/Safari
+    video.muted = false; 
+    
+    // 4. Reproducimos de forma segura
+    video.play().catch(error => {
+        console.log("El navegador requería interacción previa, el usuario puede dar play manualmente.", error);
+    }); 
+}
+
+function closeVideoModal() {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    
+    modal.classList.add('hidden');
+    video.pause();
+    video.src = ""; // Limpiamos la memoria
+}
+
+// Cerrar al hacer clic en el fondo negro
+document.getElementById('videoModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeVideoModal();
+    }
+});
+</script>
+
+                <!-- Portfolio Item 1 -->
+                <div class="group relative aspect-[1.5] overflow-hidden cursor-pointer fade-in">
+                    <img alt="Portfolio Case 1" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop"/>
+                    <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center p-8 text-center">
+                        <span class="material-symbols-outlined text-primary text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        <h3 class="font-display-lg text-headline-sm text-on-surface tracking-wider">ALICANTE ELEGANCE</h3>
+                        <p class="font-label-caps text-xs text-secondary-fixed mt-2">JULIA & MARCO</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 2 -->
+                <div class="group relative aspect-[1.5] overflow-hidden cursor-pointer fade-in" style="transition-delay: 200ms;">
+                    <img alt="Portfolio Case 2" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop"/>
+                    <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center p-8 text-center">
+                        <span class="material-symbols-outlined text-primary text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        <h3 class="font-display-lg text-headline-sm text-on-surface tracking-wider">HISTORIC VILLA</h3>
+                        <p class="font-label-caps text-xs text-secondary-fixed mt-2">ELENA & DAVID</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 3 -->
+                <div class="group relative aspect-[1.5] overflow-hidden cursor-pointer fade-in" style="transition-delay: 400ms;">
+                    <img alt="Portfolio Case 3" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=800&auto=format&fit=crop"/>
+                    <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center p-8 text-center">
+                        <span class="material-symbols-outlined text-primary text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        <h3 class="font-display-lg text-headline-sm text-on-surface tracking-wider">EMOTIONAL WHISPERS</h3>
+                        <p class="font-label-caps text-xs text-secondary-fixed mt-2">SOFIA & LUCAS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience: Asymmetric Section -->
+    <section id="experience" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-low overflow-hidden">
+        <div class="max-w-7xl mx-auto px-gutter-mobile md:px-gutter-desktop grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5 relative fade-in">
+                <div class="absolute -top-10 -left-10 w-40 h-40 border-l border-t border-primary/30 z-0"></div>
+                <img alt="Eduardo Soto Santos Portrait" class="relative z-10 w-full object-cover shadow-2xl" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop"/>
+                <div class="absolute -bottom-6 -right-6 bg-primary px-8 py-4 z-20">
+                    <p class="font-label-caps text-on-primary text-xs tracking-widest font-bold">EDUARDO SOTO</p>
+                </div>
+            </div>
+            <div class="md:col-span-6 md:col-start-7 fade-in" style="transition-delay: 300ms;">
+                <p class="font-label-caps text-primary tracking-[0.2em] mb-6">EL RECOLETO DETRÁS DE LA CÁMARA</p>
+                <h2 class="font-display-lg text-display-lg-mobile md:text-headline-md text-on-surface mb-8 leading-tight">
+                    Hola, soy Eduardo Soto Santos.
+                </h2>
+                <p class="font-body-lg text-on-surface-variant mb-6 leading-relaxed text-sm md:text-base text-justify">
+                    Mi viaje en el cine comenzó no con la técnica, sino con la obsesión por los legados familiares. Entendí muy pronto que el tiempo es efímero, pero un frame bien capturado tiene el poder de congelar la eternidad. SOSKEN nació bajo esa premisa: crear legados visuales cinematográficos para parejas que ven el mundo con ojos de arte.
+                </p>
+                <p class="font-body-lg text-on-surface-variant mb-10 leading-relaxed text-sm md:text-base text-justify">
+                    No filmo bodas bajo un guion preestablecido. Me dedico a observar los hilos invisibles; las miradas nerviosas antes del "sí", el roce sutil de las manos y la lágrima contenida de un padre. Mi objetivo es que, dentro de veinte años, no solo recuerden cómo se veía su boda, sino exactamente qué se sentía estar ahí.
+                </p>
+                <ul class="space-y-6 mb-12">
+                    <li class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary mt-1">auto_awesome</span>
+                        <div>
+                            <h4 class="font-label-caps text-on-surface text-sm mb-1 font-bold">DISCRECIÓN ABSOLUTA</h4>
+                            <p class="text-on-surface-variant text-sm">Capturamos la magia real del día de forma invisible, sin poses forzadas.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary mt-1">movie_filter</span>
+                        <div>
+                            <h4 class="font-label-caps text-on-surface text-sm mb-1 font-bold">COLORIMETRÍA CINE PRIVADA</h4>
+                            <p class="text-on-surface-variant text-sm">Cada film pasa por un proceso meticuloso de revelado digital inspirado en el celuloide clásico.</p>
+                        </div>
+                    </li>
+                </ul>
+                <a class="inline-block font-label-caps text-primary hover:tracking-[0.2em] transition-all duration-500 border-b border-primary pb-2 font-bold text-xs" href="#contact">RESERVAR UNA ENTREVISTA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials: Carousel -->
+    <section id="reviews" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface overflow-hidden">
+        <div class="max-w-4xl mx-auto px-gutter-mobile text-center">
+            <span class="material-symbols-outlined text-primary text-5xl mb-8">format_quote</span>
+            
+            <div class="relative min-h-[220px] flex items-center justify-center" id="testimonial-container">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide active transition-all duration-700 opacity-100 scale-100">
+                    <p class="font-display-lg text-headline-sm md:text-headline-md text-secondary-fixed italic mb-8 leading-relaxed">
+                        "Eduardo superó todas nuestras expectativas. Ver nuestro film fue como revivir el día pero con una magia cinematográfica que no sabíamos que existía."
+                    </p>
+                    <h5 class="font-label-caps text-primary text-xs tracking-widest font-bold">— MARÍA & JUAN, MADRID</h5>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="testimonial-slide transition-all duration-700 opacity-100 scale-100">
+                    <p class="font-display-lg text-headline-sm md:text-headline-md text-secondary-fixed italic mb-8 leading-relaxed">
+                        "No queríamos el típico video aburrido de bodas, buscábamos arte. SOSKEN logró capturar nuestra esencia sin hacernos posar una sola vez."
+                    </p>
+                    <h5 class="font-label-caps text-primary text-xs tracking-widest font-bold">— VALERIA & ALEJANDRO, CDMX</h5>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="testimonial-slide transition-all duration-700 opacity-100 scale-100">
+                    <p class="font-display-lg text-headline-sm md:text-headline-md text-secondary-fixed italic mb-8 leading-relaxed">
+                        "La atención al detalle de Eduardo y su equipo es de otro mundo. El tratamiento de color y la música te transportan por completo."
+                    </p>
+                    <h5 class="font-label-caps text-primary text-xs tracking-widest font-bold">— SOFÍA & PIERRE, PROVENZA</h5>
+                </div>
+            </div>
+
+            <!-- Botones de Navegación -->
+            <div class="flex justify-center gap-4 mt-12">
+                <button id="prev-testimonial" class="w-10 h-10 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined">west</span>
+                </button>
+                <button id="next-testimonial" class="w-10 h-10 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined">east</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form (CONECTADO CON FORMSPREE) -->
+    <section id="contact" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container">
+        <div class="max-w-3xl mx-auto px-gutter-mobile fade-in">
+            <div class="text-center mb-16">
+                <p class="font-label-caps text-primary tracking-[0.2em] mb-4">RESERVA TU FECHA</p>
+                <h2 class="font-display-lg text-display-lg-mobile md:text-headline-md text-on-surface">Cuéntanos tu Historia</h2>
+            </div>
+            
+            <form class="space-y-12" action="https://formspree.io/f/xlgkdjyl" method="POST">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="relative group">
+                        <input name="Nombres" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-body-md py-4 transition-all placeholder:text-on-surface-variant/40" placeholder="Nombres" type="text" required/>
+                    </div>
+                    <div class="relative group">
+                        <input name="Fecha_Boda" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-body-md py-4 transition-all placeholder:text-on-surface-variant/40" placeholder="Fecha de la Boda" type="text" required/>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <input name="Email" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-body-md py-4 transition-all placeholder:text-on-surface-variant/40" placeholder="Email de Contacto" type="email" required/>
+                </div>
+                <div class="relative group">
+                    <textarea name="Mensaje_Vision" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-body-md py-4 transition-all placeholder:text-on-surface-variant/40 resize-none" placeholder="Su Visión e Ideas" rows="4" required></textarea>
+                </div>
+                <div class="flex justify-center pt-8">
+                    <button class="font-label-caps border border-primary text-primary px-16 py-5 hover:bg-primary hover:text-on-primary transition-all duration-500 gold-glow uppercase tracking-widest text-xs font-bold" type="submit">
+                        Enviar Solicitud
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </section>
+</main>
+
+
+
+
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface border-t border-outline-variant/30 px-gutter-mobile md:px-gutter-desktop py-gutter-desktop">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="font-display-lg text-primary text-headline-sm font-bold tracking-wider">SOSKEN</div>
+        <div class="flex gap-12 font-label-caps text-on-surface-variant text-xs font-bold">
+            <a class="hover:text-primary transition-colors" href="#">INSTAGRAM</a>
+          
+            <a class="hover:text-primary transition-colors" href="#">YOUTUBE</a>
+           <a class="hover:text-primary transition-colors" href="#">PINTEREST</a>
+
+        </div>
+        <div class="font-label-caps text-on-surface-variant text-[10px] opacity-50">
+            © 2026 SOSKEN. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Menu Toggle Logic & Smooth Closing on Mobile Links Click
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const sideNav = document.getElementById('side-nav');
+    const mobileLinks = document.querySelectorAll('#side-nav a, .nav-close-btn');
+
+    function openMenu() {
+        sideNav.classList.remove('translate-x-full');
+        sideNav.classList.add('translate-x-0', 'pointer-events-auto');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        sideNav.classList.add('translate-x-full');
+        sideNav.classList.remove('translate-x-0', 'pointer-events-auto');
+        document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    // Intersection Observer for Reveal Animations
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Header Scroll Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('top-nav');
+        if (window.scrollY > 100) {
+            nav.classList.add('h-16', 'bg-surface/95');
+            nav.classList.remove('h-20', 'bg-surface/80');
+        } else {
+            nav.classList.add('h-20', 'bg-surface/80');
+            nav.classList.remove('h-16', 'bg-surface/95');
+        }
+    });
+
+    // Testimonials Functional Logic (Carousel)
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const nextBtn = document.getElementById('next-testimonial');
+    const prevBtn = document.getElementById('prev-testimonial');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        if (index >= slides.length) currentSlide = 0;
+        if (index < 0) currentSlide = slides.length - 1;
+        slides[currentSlide].classList.add('active');
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentSlide++;
+        showSlide(currentSlide);
+    });
+
+    prevBtn.addEventListener('click', () => {
+        currentSlide--;
+        showSlide(currentSlide);
+    });
+</script>
+</body>
+</html>
